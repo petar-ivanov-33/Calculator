@@ -1,101 +1,140 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <style>
-    body {
-        background-color: black;
+        #app {
         display: flex;
-        color:white;
-        justify-content: center; /* horizontal center */
-        align-items: center;     /* vertical center */
-        height: 100vh;           /* full screen height */
-        margin: 0;               /* remove default spacing */
+        flex-direction: column;
+        align-items: center;
+        gap: 50px;
     }
-    #buttons {
-        display: grid;
-        grid-template-columns: repeat(4, 60px);
-        gap: 10px;
-    }
+        body {
+            background-color: black;
+            color: white;
+            transition: 0.3s
+        }
 
-    button {
-        height: 60px;
-        font-size: 20px;
-    }
+        .light {
+            background-color: white;
+            color: black;
+        }
 
-    #display {
-        font-size: 40px;
-        margin-bottom: 10px;
-    }
-</style>
+        #calculator {
+            width: 300px;
+            margin: 50px auto;
+        }
+
+        #buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 60px);
+            gap: 10px;
+        }
+
+        button {
+            height: 60px;
+            font-size: 20px;
+        }
+
+        #display {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+    </style>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculator</title>
 </head>
+
 <body>
+
+    <div id="app">
     <div id="calculator">
 
-    <div id="display">0</div>
+        <div id="display">0</div>
 
-    <div id="buttons">
-        <button onclick="adn(1)">1</button>
-        <button onclick="adn(4)">4</button>
-        <button onclick="adn(7)">7</button>
-        <button onclick="sm('*')">*</button>
+        <div id="buttons">
+            <button onclick="adn(1)">1</button>
+            <button onclick="adn(4)">4</button>
+            <button onclick="adn(7)">7</button>
+            <button onclick="sm('*')">*</button>
 
-        <button onclick="adn(2)">2</button>
-        <button onclick="adn(5)">5</button>
-        <button onclick="adn(8)">8</button>
-        <button onclick="sm('/')">/</button>
+            <button onclick="adn(2)">2</button>
+            <button onclick="adn(5)">5</button>
+            <button onclick="adn(8)">8</button>
+            <button onclick="sm('/')">/</button>
 
-        <button onclick="adn(3)">3</button>
-        <button onclick="adn(6)">6</button>
-        <button onclick="adn(9)">9</button>
-        <button onclick="result()">=</button>
+            <button onclick="adn(3)">3</button>
+            <button onclick="adn(6)">6</button>
+            <button onclick="adn(9)">9</button>
+            <button onclick="result()">=</button>
 
-        <button onclick="sm('+')">+</button>
-        <button onclick="adn(0)">0</button>
-        <button onclick="sm('-')">-</button>
-        <button onclick="reset()">reset</button>
+            <button onclick="sm('+')">+</button>
+            <button onclick="adn(0)">0</button>
+            <button onclick="sm('-')">-</button>
+            <button onclick="reset()">reset</button>
+            <button onclick="dec()">.</button>
 
-        <script>
-            let num1=0, num=0, sym;
-            function adn(n){
-                num = num*10+n;
-                document.getElementById("display").innerText = num;
-            }
-            
-            function sm(s){
-                sym = s;
-                num1=num;
-                num=0;
-                document.getElementById("display").innerText = s;
-            }
-            function result(){
-                if (sym == '+'){
-                    num += num1;
+            <script>
+                function ld() {
+                    document.body.classList.toggle("light");
                 }
-                if (sym == '-'){
-                    num = num1-num;
-                }
-                if (sym == '*'){
-                    num *= num1;
-                }
-                if (sym == '/'){
-                    num = num1/num;
-                }
-                document.getElementById("display").innerText = num;
-            }
-            function reset() {
-                num = 0;
-                num1 = 0;
-                document.getElementById("display").innerText = num;
-            }
-            
-        </script>
+                let num1, num = "0", sym;
+                function adn(n) {
+                    if (num === "0") {
+                        num = "" + n;
+                    } else {
+                        num = num + n;
+                    }
 
-        
+                    document.getElementById("display").innerText = num;
+                }
+
+                function dec() {
+                    if (!num.includes('.')) {
+                        num += '.';
+                    }
+                    document.getElementById("display").innerText = num;
+                }
+
+                function sm(s) {
+                    sym = s;
+                    num1 = num;
+                    num = "0";
+                    document.getElementById("display").innerText += s;
+                }
+                function result() {
+                    num = parseFloat(num);
+                    num1 = parseFloat(num1);
+                    if (sym == '+') {
+                        num += num1;
+                    }
+                    if (sym == '-') {
+                        num = num1 - num;
+                    }
+                    if (sym == '*') {
+                        num *= num1;
+                    }
+                    if (sym == '/') {
+                        num = num1 / num;
+                    }
+                    document.getElementById("display").innerText += " = ";
+                    document.getElementById("display").innerText = Number(num.toFixed(10));
+                }
+                function reset() {
+                    num = "0";
+                    num1 = "0";
+                    document.getElementById("display").innerText = num;
+                }
+
+            </script>
+
+
+        </div>
+
     </div>
-
+    <button onclick="ld()">Switch Light and Dark mode</button>
 </div>
 </body>
+
 </html>
